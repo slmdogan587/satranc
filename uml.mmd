@@ -1,0 +1,27 @@
+classDiagram
+  direction LR
+  class Piece { <<abstract>> -Side side +pseudoMoves(Board, Position) +attacks(Board, Position, Position) }
+  class SlidingPiece { <<abstract>> #directions() }
+  Piece <|-- SlidingPiece
+  SlidingPiece <|-- Rook
+  SlidingPiece <|-- Bishop
+  SlidingPiece <|-- Queen
+  Piece <|-- King
+  Piece <|-- Knight
+  Piece <|-- Pawn
+  class MoveValidator { <<interface>> +isValid(Board, Move, Side) }
+  MoveValidator <|.. TurnValidator
+  MoveValidator <|.. KingSafetyValidator
+  class GameStorage { <<interface>> +save(Game, Path) +load(Path) }
+  GameStorage <|.. TextGameStorage
+  Board "1" o-- "0..32" Piece
+  Game "1" *-- "2" Board : start and current
+  Game "1" *-- "*" Move : history
+  Game "1" --> "2" MoveValidator
+  GameStorage ..> Game
+  class ChessFrame
+  class BoardPanel
+  ChessFrame *-- BoardPanel
+  ChessFrame --> Game
+  ChessFrame --> GameStorage
+  BoardPanel --> Game
